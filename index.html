@@ -1,72 +1,18 @@
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
-<script defer src="https://cdn.kavrocdn.com/code/8300-84a4f401-6201-4149-b65c-70073363ba38"></script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Gerneral Meta Tags -->
-    <title>FizzClean™ — Der schnell wirkende Toilettenreiniger | Offizielle Seite</title>
-    <meta name="description"
-        content="Verabschieden Sie sich von Urinstein und Kalk. FizzClean™ löst hartnäckige Verschmutzungen in 20 Minuten — ohne Schrubben, ohne Chemie. Jetzt 70% Rabatt sichern!">
-    <meta name="keywords"
-        content="FizzClean, Toilettenreiniger, Kalkentferner, Urinstein lösen, WC Reiniger Schaum, Badreinigung ohne Schrubben, Haushaltshilfe Deutschland, Fizz Clean kaufen">
-    <meta name="author" content="FizzClean™ Global">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://fizz-clean-de.vercel.app/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://fizz-clean-de.vercel.app/">
-    <meta property="og:title" content="FizzClean™ — Nie wieder knien. Nie wieder schrubben.">
-    <meta property="og:description"
-        content="Hartnäckige Ablagerungen und Gerüche verschwinden in nur 20 Minuten — ganz ohne Chemie.">
-    <meta property="og:image" content="https://fizz-clean-de.vercel.app/images/product.webp">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://fizz-clean-de.vercel.app/">
-    <meta property="twitter:title" content="FizzClean™ — Mühelose Badreinigung">
-    <meta property="twitter:description"
-        content="Löst Kalk und Urinstein in Rekordzeit. Erleben Sie die magische Reinigungskraft.">
-    <meta property="twitter:image" content="https://fizz-clean-de.vercel.app/images/product.webp">
-
-    <!-- JSON-LD Structured Data (Schema.org Product) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org/",
-      "@type": "Product",
-      "name": "FizzClean™ Reinigungsschaum",
-      "image": "https://fizz-clean-de.vercel.app/images/product.webp",
-      "description": "Ein revolutionärer Reinigungsschaum, der Kalk, Urinstein und Bakterien in nur 20 Minuten ohne Schrubben entfernt.",
-      "brand": {
-        "@type": "Brand",
-        "name": "FizzClean"
-      },
-      "sku": "FIZZ-CLN-01",
-      "offers": {
-        "@type": "AggregateOffer",
-        "url": "https://fizz-clean-de.vercel.app/#gateway",
-        "priceCurrency": "EUR",
-        "lowPrice": "19.95",
-        "highPrice": "49.95",
-        "offerCount": "3",
-        "availability": "https://schema.org/InStock"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.7",
-        "reviewCount": "1850"
-      }
-    }
-    </script>
-
+    <!-- SEO & Compliance -->
+    <title>FizzClean™ — Der kraftvolle WC-Reiniger ohne Schrubben | Offizielle Seite</title>
+    <meta name="description" content="Lösen Sie Urinstein und Kalk mühelos in 20 Minuten. FizzClean™ bietet maximale Reinigungskraft ohne aggressive Chemie. Jetzt 75% Rabatt sichern!">
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -91,11 +37,16 @@
                     },
                     animation: {
                         'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-subtle': 'pulseSubtle 2s infinite ease-in-out',
                     },
                     keyframes: {
                         fadeInUp: {
                             '0%': { opacity: '0', transform: 'translateY(20px)' },
                             '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.03)' },
                         }
                     }
                 }
@@ -107,698 +58,400 @@
             font-family: 'Inter', sans-serif;
             background-color: #FAFAFA;
             color: #1D0B38;
+            -webkit-font-smoothing: antialiased;
         }
 
         .glass-nav {
-            background: rgba(250, 250, 250, 0.95);
-            border-bottom: 1px solid rgba(29, 11, 56, 0.05);
-            backdrop-filter: blur(8px);
+            background: rgba(250, 250, 250, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(29, 11, 56, 0.08);
         }
 
-        .squircle {
-            border-radius: 30%;
-        }
-
-        /* FAQ Accordion */
         .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
         }
 
         .faq-item.active .faq-answer {
             max-height: 500px;
             padding-top: 1rem;
-            padding-bottom: 1rem;
+            padding-bottom: 1.5rem;
         }
 
         .faq-item.active .faq-icon {
             transform: rotate(180deg);
         }
 
-        /* Modals */
         .modal {
             display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .modal.active {
             display: flex;
-            animation: fadeIn 0.3s ease-out forwards;
+            opacity: 1;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
+        .custom-shadow {
+            box-shadow: 0 20px 50px -12px rgba(29, 11, 56, 0.12);
+        }
 
-            to {
-                opacity: 1;
-            }
+        /* Mobile Sticky CTA */
+        .mobile-cta-bar {
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-cta-bar.show {
+            transform: translateY(0);
         }
     </style>
 </head>
 
 <body class="flex flex-col min-h-screen">
 
-    <!-- 1) ALERT BAR -->
-    <div class="bg-black text-white text-center py-2 px-4 z-50">
-        <div class="max-w-7xl mx-auto flex flex-col gap-1">
-            <div
-                class="font-bold tracking-wide text-[13px] md:text-[14px] uppercase flex justify-center items-center gap-2">
-                BEFRISTETES ANGEBOT — Bis zu 70% Rabatt + Kostenloser Versand nach DE, AT & CH
-            </div>
-            <div class="opacity-80 text-[11px] md:text-xs">
-                30 Tage Geld-zurück-Garantie - Über 8.000 zufriedene Kunden - Sichere Zahlung
-            </div>
+    <!-- 1) TOP PROMO BAR -->
+    <div class="bg-brand-dark text-white text-center py-2.5 px-4 z-50">
+        <div class="max-w-7xl mx-auto">
+            <p class="font-bold tracking-wide text-[12px] md:text-[14px] uppercase flex justify-center items-center gap-2">
+                <span class="inline-block w-2 h-2 bg-brand-magenta rounded-full animate-pulse"></span>
+                BEFRISTET: Bis zu 75% Rabatt + Gratis Versand (DE/AT/CH)
+            </p>
         </div>
     </div>
 
-    <!-- 2) BRAND IDENTITY / FLOATING NAVBAR -->
-    <nav class="glass-nav sticky top-0 z-40 px-4 py-4 w-full">
+    <!-- 2) NAVBAR -->
+    <nav class="glass-nav sticky top-0 z-40 px-4 py-3 md:py-4 w-full">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <!-- Logo -->
-            <div class="text-2xl font-extrabold tracking-tight text-brand-dark flex items-center gap-1">
-                <i class="fa-solid fa-sparkles text-brand-magenta text-xl"></i>FizzClean<sup
-                    class="text-xs font-semibold">™</sup>
+            <a href="#" class="text-2xl font-extrabold tracking-tighter text-brand-dark flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-brand-magenta"></i>FizzClean<span class="text-brand-magenta">™</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex gap-8 text-[14px] font-bold text-brand-dark/70">
+                <a href="#features" class="hover:text-brand-magenta transition">Vorteile</a>
+                <a href="#reviews" class="hover:text-brand-magenta transition">Ergebnisse</a>
+                <a href="#faq" class="hover:text-brand-magenta transition">FAQ</a>
             </div>
 
-            <!-- Links -->
-            <div class="hidden md:flex gap-8 text-[14px] font-semibold text-brand-dark/80">
-                <a href="#features" class="hover:text-brand-magenta transition">Merkmale</a>
-                <a href="#reviews" class="hover:text-brand-magenta transition">Bewertungen</a>
-                <a href="#faq" class="hover:text-brand-magenta transition">FAQs</a>
-            </div>
-
-            <!-- CTA Suave -->
-            <a href="#gateway"
-                class="bg-brand-magenta hover:bg-brand-magenta-hover text-white text-[14px] font-bold px-5 py-2.5 rounded-lg transition transform hover:-translate-y-0.5 shadow-md">
-                Jetzt starten
+            <!-- Header CTA -->
+            <a href="#gateway" class="bg-brand-magenta hover:bg-brand-magenta-hover text-white text-[14px] font-bold px-6 py-2.5 rounded-full transition shadow-lg shadow-brand-magenta/20 active:scale-95">
+                Land wählen
             </a>
         </div>
     </nav>
 
-    <!-- 3) HERO SECTION (THE HOOK) -->
-    <header class="py-16 md:py-24 relative overflow-hidden bg-brand-light">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 3) HERO SECTION -->
+    <header class="pt-12 pb-20 md:py-24 relative overflow-hidden bg-white">
+        <!-- Decoration background -->
+        <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-brand-lavender/30 blur-3xl rounded-full"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-                <!-- Left Content -->
-                <div class="animate-fade-in-up">
-                    <h1
-                        class="text-4xl md:text-[50px] lg:text-[56px] font-extrabold text-brand-dark leading-[1.1] mb-6 tracking-tight">
-                        Nie wieder knien. Nie wieder schrubben.
+                <!-- Left: Copy -->
+                <div class="animate-fade-in-up text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-brand-lavender/50 text-brand-dark px-4 py-1.5 rounded-full text-[13px] font-bold mb-6">
+                        <i class="fa-solid fa-check-circle text-brand-magenta"></i> #1 WC-Reiniger Innovation 2026
+                    </div>
+                    <h1 class="text-4xl md:text-[54px] lg:text-[62px] font-black text-brand-dark leading-[1.05] mb-6 tracking-tight">
+                        Nie wieder schrubben. <br class="hidden md:block">Einfach wirken lassen.
                     </h1>
-                    <p class="text-lg md:text-[19px] text-brand-body leading-relaxed mb-8">
-                        Hartnäckige Ablagerungen, Urinstein, Kalk und Gerüche verschwinden in nur 20 Minuten —
-                        <strong>ohne Bücken, ohne Schrubben und ohne stechende Chemie.</strong>
-                        FizzClean erledigt die Drecksarbeit, während Sie etwas Besseres tun.
+                    <p class="text-lg md:text-[20px] text-brand-body leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
+                        Haben Sie genug von Urinstein und Kalk? Die FizzClean™ Aktivformel löst hartnäckige Beläge in nur 20 Minuten — <strong>kraftvoll, geruchsneutral und ohne körperliche Anstrengung.</strong>
                     </p>
 
-                    <!-- Image on Mobile (Placed between subheadline and benefits per protocol) -->
-                    <div class="block lg:hidden mb-10 relative">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-tr from-brand-lavender to-brand-lavender-dark blur-2xl rounded-3xl opacity-60">
-                        </div>
-                        <img src="images/product.webp" alt="FizzClean Reinigungsschaum [SEO]"
-                            class="relative z-10 w-full max-w-[420px] mx-auto h-auto object-contain drop-shadow-[0_20px_40px_rgba(29,11,56,0.15)] rounded-[32px] border border-brand-lavender-dark/20">
+                    <!-- Mobile Product Image -->
+                    <div class="block lg:hidden mb-12">
+                        <img src="https://placehold.co/500x500/EAE6F9/1D0B38?text=FizzClean+Produkt" 
+                             onerror="this.src='https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800'"
+                             alt="FizzClean Produkt" 
+                             class="w-full max-w-[340px] mx-auto drop-shadow-2xl rounded-3xl">
                     </div>
 
-                    <!-- Benefit Bullets -->
-                    <div class="space-y-6 mb-10">
-                        <div class="flex items-start gap-4">
-                            <div
-                                class="bg-brand-lavender text-brand-dark w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 shadow-sm border border-brand-lavender-dark/30">
-                                <i class="fa-solid fa-shield-halved text-xl"></i>
+                    <!-- Benefit Checklist -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-10 text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-[10px]"></i>
                             </div>
-                            <p class="text-brand-body leading-relaxed text-[16px]">
-                                Löst selbst <strong>alte, eingetrocknete Verschmutzungen</strong> in Toilette,
-                                Waschbecken und Abflüssen in rund 20 Minuten.
-                            </p>
+                            <span class="text-brand-dark font-medium text-[15px]">Löst 99% aller Kalkbeläge</span>
                         </div>
-                        <div class="flex items-start gap-4">
-                            <div
-                                class="bg-brand-lavender text-brand-dark w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 shadow-sm border border-brand-lavender-dark/30">
-                                <i class="fa-solid fa-bolt text-xl"></i>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-[10px]"></i>
                             </div>
-                            <p class="text-brand-body leading-relaxed text-[16px]">
-                                <strong>Entfernt Gerüche an der Ursache</strong>, indem bis zu 99,9% der
-                                geruchsverursachenden Bakterien reduziert werden.
-                            </p>
+                            <span class="text-brand-dark font-medium text-[15px]">Kein Schrubben nötig</span>
                         </div>
-                        <div class="flex items-start gap-4">
-                            <div
-                                class="bg-brand-lavender text-brand-dark w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 shadow-sm border border-brand-lavender-dark/30">
-                                <i class="fa-solid fa-leaf text-xl"></i>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-[10px]"></i>
                             </div>
-                            <p class="text-brand-body leading-relaxed text-[16px]">
-                                <strong>Ungiftig, klärgruben- & haustierfreundlich</strong> — ideal für Haushalte mit
-                                Kindern, Haustieren und empfindlichen Atemwegen.
-                            </p>
+                            <span class="text-brand-dark font-medium text-[15px]">Sicher für Klärgruben</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                            </div>
+                            <span class="text-brand-dark font-medium text-[15px]">Frischer, cleaner Duft</span>
                         </div>
                     </div>
 
-                    <!-- Micro Social Proof -->
-                    <div
-                        class="bg-white border border-brand-lavender-dark/30 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center gap-6 mt-8">
-                        <div class="flex flex-col items-center sm:items-start">
-                            <div class="flex text-[#FFB800] text-lg gap-1 mb-1">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-solid fa-star-half-stroke"></i>
-                            </div>
-                            <span class="text-brand-dark font-bold text-sm">4,7 von 5 Sternen</span>
-                        </div>
-                        <div class="h-10 w-px bg-brand-lavender-dark/30 hidden sm:block"></div>
-                        <div class="text-[13px] text-brand-body/80 text-center sm:text-left leading-snug">
-                            Über <strong class="text-brand-dark">1.800 verifizierte Bewertungen</strong> aus DE, AT &
-                            CH.<br>
-                            97% würden FizzClean weiterempfehlen an Familie & Freunde.
-                        </div>
+                    <!-- Trust Signals -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#gateway" class="w-full sm:w-auto bg-brand-magenta hover:bg-brand-magenta-hover text-white font-extrabold text-lg px-10 py-4 rounded-2xl transition transform hover:scale-105 shadow-xl shadow-brand-magenta/30 active:scale-95 animate-pulse-subtle">
+                            JETZT 75% RABATT SICHERN
+                        </a>
                     </div>
+                    <p class="text-[12px] text-brand-body/60 mt-4 font-medium italic">
+                        <i class="fa-solid fa-shield-check"></i> 30 Tage Zufriedenheitsgarantie oder Geld zurück.
+                    </p>
                 </div>
 
-                <!-- Right Content (Desktop Image Area) -->
-                <div id="features"
-                    class="hidden lg:flex relative h-[600px] justify-center items-center animate-fade-in-up"
-                    style="animation-delay: 0.2s;">
-                    <!-- Soft organic shape container -->
-                    <div
-                        class="absolute inset-0 bg-gradient-to-br from-brand-lavender to-brand-lavender-dark rounded-[40px] transform rotate-3 scale-105 opacity-80 shadow-inner">
+                <!-- Right: Desktop Image Area -->
+                <div class="hidden lg:block relative animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="relative z-10 bg-brand-lavender rounded-[40px] p-8 custom-shadow border border-white">
+                         <img src="https://placehold.co/600x600/EAE6F9/1D0B38?text=FizzClean+Action" 
+                              onerror="this.src='https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800'"
+                              alt="FizzClean in Anwendung" 
+                              class="w-full h-auto rounded-[32px] object-cover">
+                         <!-- Floating Badge -->
+                         <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-brand-lavender">
+                             <div class="flex items-center gap-3">
+                                 <div class="bg-brand-magenta text-white w-10 h-10 rounded-full flex items-center justify-center">
+                                     <i class="fa-solid fa-star"></i>
+                                 </div>
+                                 <div>
+                                     <p class="text-xs font-bold text-brand-body uppercase tracking-widest">Kundenbewertung</p>
+                                     <p class="text-lg font-black text-brand-dark">4.9 / 5.0</p>
+                                 </div>
+                             </div>
+                         </div>
                     </div>
-                    <div class="absolute inset-4 bg-white/40 backdrop-blur-sm rounded-[36px] border border-white/60">
-                    </div>
-
-                    <img src="images/product.webp" alt="FizzClean Reinigungsschaum [SEO]"
-                        class="relative z-10 w-full max-w-[480px] h-auto object-contain drop-shadow-[0_25px_50px_rgba(29,11,56,0.2)] transform hover:scale-105 transition duration-700">
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- 4) GATEWAY SECTION — LÄNDERAUSWAHL -->
-    <section id="gateway" class="py-24 bg-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 animate-fade-in-up">
-                <h2 class="text-3xl md:text-[40px] font-extrabold text-brand-dark mb-6 tracking-tight">
-                    Wählen Sie Ihr Land, um mit FizzClean zu starten
-                </h2>
-                <p class="text-[17px] text-brand-body leading-relaxed">
-                    So zeigen wir Ihnen die richtigen Versandoptionen, Preise und Angebote für Ihre Region — die
-                    kraftvolle Formel bleibt überall gleich.
-                </p>
+    <!-- 4) GATEWAY SECTION (LÄNDERAUSWAHL) -->
+    <section id="gateway" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-[42px] font-black text-brand-dark mb-6 tracking-tight">Wählen Sie Ihr Lieferland</h2>
+                <p class="text-lg text-brand-body">Wählen Sie Ihre Region, um lokale Bestpreise und Versandoptionen zu erhalten.</p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
-
-                <!-- OPÇÃO 1 - DEUTSCHLAND -->
-                <div
-                    class="bg-white border border-gray-100 rounded-3xl p-8 shadow-[0_15px_40px_-15px_rgba(29,11,56,0.08)] flex flex-col items-center hover:border-brand-magenta/30 transition duration-300">
-                    <div
-                        class="w-20 h-20 rounded-full shadow-inner overflow-hidden mb-6 border-[3px] border-gray-50 bg-gray-100 flex items-center justify-center">
-                        <img src="https://flagcdn.com/w160/de.png" alt="Deutschland Flagge"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <h3 class="text-2xl font-bold text-brand-dark mb-6">Deutschland</h3>
-
-                    <ul class="w-full space-y-4 mb-8 flex-grow">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">Kostenloser Versand ab der ersten Packung</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">30 Tage Geld-zurück-Garantie</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">Optimierte Angebote für deutsche Haushalte</span>
-                        </li>
-                    </ul>
-
-                    <a href="https://www.fasttrack36.com/PHPWHDRK/2RQ7DGX9/?uid=49344"
-                        class="w-full text-center bg-brand-dark text-white font-bold py-4 rounded-xl transition hover:bg-brand-magenta shadow-lg shadow-brand-dark/10">
-                        Weiter für Deutschland
-                    </a>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- DE -->
+                <div class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm hover:border-brand-magenta/30 transition flex flex-col items-center group">
+                    <img src="https://flagcdn.com/w160/de.png" alt="Deutschland" class="w-20 h-20 rounded-full object-cover mb-6 border-4 border-gray-50 group-hover:scale-110 transition">
+                    <h3 class="text-2xl font-black text-brand-dark mb-4">Deutschland</h3>
+                    <p class="text-[14px] text-brand-body text-center mb-8">Kostenloser Blitzversand via DHL. Lieferung in 1-3 Werktagen.</p>
+                    <a href="https://www.fasttrack36.com/PHPWHDRK/2RQ7DGX9/?uid=49344" class="w-full text-center bg-brand-dark hover:bg-brand-magenta text-white font-bold py-4 rounded-xl transition shadow-lg">Auswählen</a>
                 </div>
-
-                <!-- OPÇÃO 2 - ÖSTERREICH -->
-                <div
-                    class="bg-white border border-gray-100 rounded-3xl p-8 shadow-[0_15px_40px_-15px_rgba(29,11,56,0.08)] flex flex-col items-center hover:border-brand-magenta/30 transition duration-300">
-                    <div
-                        class="w-20 h-20 rounded-full shadow-inner overflow-hidden mb-6 border-[3px] border-gray-50 bg-gray-100 flex items-center justify-center">
-                        <img src="https://flagcdn.com/w160/at.png" alt="Österreich Flagge"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <h3 class="text-2xl font-bold text-brand-dark mb-6">Österreich</h3>
-
-                    <ul class="w-full space-y-4 mb-8 flex-grow">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">Schnelle Lieferung aus EU-Lager</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">30 Tage Geld-zurück-Garantie</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">Ideal für hartes Wasser & Kalkablagerungen</span>
-                        </li>
-                    </ul>
-
-                    <a href="https://www.fasttrack36.com/PHPWHDRK/2RQ7DGX9/?uid=49344"
-                        class="w-full text-center bg-brand-dark text-white font-bold py-4 rounded-xl transition hover:bg-brand-magenta shadow-lg shadow-brand-dark/10">
-                        Weiter für Österreich
-                    </a>
+                <!-- AT -->
+                <div class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm hover:border-brand-magenta/30 transition flex flex-col items-center group">
+                    <img src="https://flagcdn.com/w160/at.png" alt="Österreich" class="w-20 h-20 rounded-full object-cover mb-6 border-4 border-gray-50 group-hover:scale-110 transition">
+                    <h3 class="text-2xl font-black text-brand-dark mb-4">Österreich</h3>
+                    <p class="text-[14px] text-brand-body text-center mb-8">Premium Versand mit Post AT. Zollfreie Lieferung aus EU-Lager.</p>
+                    <a href="https://www.fasttrack36.com/PHPWHDRK/2RQ7DGX9/?uid=49344" class="w-full text-center bg-brand-dark hover:bg-brand-magenta text-white font-bold py-4 rounded-xl transition shadow-lg">Auswählen</a>
                 </div>
-
-                <!-- OPÇÃO 3 - SCHWEIZ -->
-                <div
-                    class="bg-white border border-gray-100 rounded-3xl p-8 shadow-[0_15px_40px_-15px_rgba(29,11,56,0.08)] flex flex-col items-center hover:border-brand-magenta/30 transition duration-300">
-                    <div
-                        class="w-20 h-20 rounded-full shadow-inner overflow-hidden mb-6 border-[3px] border-gray-50 bg-gray-100 flex items-center justify-center">
-                        <img src="https://flagcdn.com/w160/ch.png" alt="Schweiz Flagge"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <h3 class="text-2xl font-bold text-brand-dark mb-6">Schweiz</h3>
-
-                    <ul class="w-full space-y-4 mb-8 flex-grow">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">Premium-Versand mit zolloptimierter
-                                Abwicklung</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">30 Tage Geld-zurück-Garantie</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-brand-magenta mt-1"></i>
-                            <span class="text-[14px] text-brand-body">Perfekt für schweizerische Bad- &
-                                Sanitärstandards</span>
-                        </li>
-                    </ul>
-
-                    <a href="https://www.fasttrack36.com/PHPWHDRK/2RQ7DGX9/?uid=49344"
-                        class="w-full text-center bg-brand-dark text-white font-bold py-4 rounded-xl transition hover:bg-brand-magenta shadow-lg shadow-brand-dark/10">
-                        Weiter für Schweiz
-                    </a>
+                <!-- CH -->
+                <div class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm hover:border-brand-magenta/30 transition flex flex-col items-center group">
+                    <img src="https://flagcdn.com/w160/ch.png" alt="Schweiz" class="w-20 h-20 rounded-full object-cover mb-6 border-4 border-gray-50 group-hover:scale-110 transition">
+                    <h3 class="text-2xl font-black text-brand-dark mb-4">Schweiz</h3>
+                    <p class="text-[14px] text-brand-body text-center mb-8">Direktversand inkl. verzollter Abwicklung. Keine Zusatzgebühren.</p>
+                    <a href="https://www.fasttrack36.com/PHPWHDRK/2RQ7DGX9/?uid=49344" class="w-full text-center bg-brand-dark hover:bg-brand-magenta text-white font-bold py-4 rounded-xl transition shadow-lg">Auswählen</a>
                 </div>
-
-            </div>
-
-            <!-- Security Line -->
-            <div
-                class="bg-brand-light rounded-2xl py-6 px-4 flex flex-wrap justify-center items-center gap-x-8 gap-y-4 border border-brand-lavender/50">
-                <span class="flex items-center gap-2 text-sm font-semibold text-brand-dark/70"><i
-                        class="fa-solid fa-lock text-brand-magenta"></i> SSL-gesicherte Verbindung</span>
-                <span class="flex items-center gap-2 text-sm font-semibold text-brand-dark/70"><i
-                        class="fa-solid fa-ban text-brand-magenta"></i> Kein Abo-Zwang</span>
-                <span class="flex items-center gap-2 text-sm font-semibold text-brand-dark/70"><i
-                        class="fa-solid fa-tag text-brand-magenta"></i> Transparente Preise</span>
             </div>
         </div>
     </section>
 
-    <!-- 5) SOCIAL PROOF (LOKALISIERT) -->
-    <section id="reviews" class="py-24 bg-brand-light border-y border-brand-lavender/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
-                <h2 class="text-3xl md:text-[40px] font-extrabold text-brand-dark mb-6 tracking-tight">
-                    Was Haushalte in Deutschland, Österreich & der Schweiz über FizzClean sagen
-                </h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8 mb-16">
-                <!-- TESTIMONIAL 1 - DE -->
-                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col">
-                    <div class="flex text-[#FFB800] mb-5 text-sm gap-1"><i class="fa-solid fa-star"></i><i
-                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="text-brand-body text-[15px] mb-6 leading-relaxed italic flex-grow">
-                        “Früher habe ich jedes Wochenende auf den Knien geschrubbt, besonders in der Toilette und in der
-                        Dusche. Mit FizzClean gieße ich nur ein, warte — und der Belag ist weg. Mein Rücken dankt es
-                        mir.”
-                    </p>
-                    <div class="flex items-center gap-4 border-t border-gray-100 pt-5">
-                        <div
-                            class="w-10 h-10 bg-brand-lavender rounded-full flex items-center justify-center text-brand-dark font-bold text-sm">
-                            <img src="https://flagcdn.com/w40/de.png" alt="DE"
-                                class="w-full h-full object-cover rounded-full opacity-50 absolute mix-blend-multiply">
-                            C
-                        </div>
+    <!-- 5) REVIEWS / SOCIAL PROOF -->
+    <section id="reviews" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-brand-dark text-center mb-16">Das sagen unsere Kunden</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-brand-light p-8 rounded-3xl border border-brand-lavender">
+                    <div class="flex text-yellow-400 gap-1 mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-brand-body mb-6 italic">"Ich hätte nicht gedacht, dass es so einfach ist. Einfach reingießen, 20 Minuten Kaffee trinken und die Toilette glänzt wie neu. Endlich kein Schrubben mehr!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-magenta text-white font-bold rounded-full flex items-center justify-center">M</div>
                         <div>
-                            <p class="font-bold text-brand-dark text-[14px]">Claudia S.</p>
-                            <p class="text-[12px] text-brand-body/70">München, DE</p>
+                            <p class="font-bold text-brand-dark text-sm">Monika H.</p>
+                            <p class="text-xs text-brand-body">Verifizierte Käuferin</p>
                         </div>
                     </div>
                 </div>
-
-                <!-- TESTIMONIAL 2 - AT -->
-                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col">
-                    <div class="flex text-[#FFB800] mb-5 text-sm gap-1"><i class="fa-solid fa-star"></i><i
-                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="text-brand-body text-[15px] mb-6 leading-relaxed italic flex-grow">
-                        “Wir haben extrem hartes Wasser. Kalkränder und Urinstein waren ständig ein Thema. Nach der
-                        ersten Anwendung mit FizzClean waren Geruch und Ablagerungen weg, ohne dass mir der Atem
-                        stockte.”
-                    </p>
-                    <div class="flex items-center gap-4 border-t border-gray-100 pt-5">
-                        <div
-                            class="w-10 h-10 bg-brand-lavender rounded-full flex items-center justify-center text-brand-dark font-bold text-sm relative overflow-hidden">
-                            <img src="https://flagcdn.com/w40/at.png" alt="AT"
-                                class="w-full h-full object-cover rounded-full opacity-50 absolute mix-blend-multiply">
-                            <span class="relative z-10">M</span>
-                        </div>
+                <!-- Review 2 -->
+                <div class="bg-brand-light p-8 rounded-3xl border border-brand-lavender">
+                    <div class="flex text-yellow-400 gap-1 mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-brand-body mb-6 italic">"Perfekt für unser hartes Wasser hier in Bayern. Andere Reiniger haben bei Kalk versagt, aber FizzClean löst alles mühelos auf. Sehr zu empfehlen."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-magenta text-white font-bold rounded-full flex items-center justify-center">S</div>
                         <div>
-                            <p class="font-bold text-brand-dark text-[14px]">Markus B.</p>
-                            <p class="text-[12px] text-brand-body/70">Wien, AT</p>
+                            <p class="font-bold text-brand-dark text-sm">Stefan B.</p>
+                            <p class="text-xs text-brand-body">Verifizierter Käufer</p>
                         </div>
                     </div>
                 </div>
-
-                <!-- TESTIMONIAL 3 - CH -->
-                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col">
-                    <div class="flex text-[#FFB800] mb-5 text-sm gap-1"><i class="fa-solid fa-star"></i><i
-                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="text-brand-body text-[15px] mb-6 leading-relaxed italic flex-grow">
-                        “Ich hasse den stechenden Geruch vieler Reiniger und bekomme schnell Kopfschmerzen. FizzClean
-                        ist deutlich angenehmer, riecht sauber und wirkt trotzdem sofort. Für uns mit Kindern und Katze
-                        ideal.”
-                    </p>
-                    <div class="flex items-center gap-4 border-t border-gray-100 pt-5">
-                        <div
-                            class="w-10 h-10 bg-brand-lavender rounded-full flex items-center justify-center text-brand-dark font-bold text-sm relative overflow-hidden">
-                            <img src="https://flagcdn.com/w40/ch.png" alt="CH"
-                                class="w-full h-full object-cover rounded-full opacity-50 absolute mix-blend-multiply">
-                            <span class="relative z-10">S</span>
-                        </div>
+                <!-- Review 3 -->
+                <div class="bg-brand-light p-8 rounded-3xl border border-brand-lavender">
+                    <div class="flex text-yellow-400 gap-1 mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-brand-body mb-6 italic">"Endlich kein beißender Chlorgeruch mehr im Bad. FizzClean riecht frisch und tut genau das, was es verspricht. Die 3er Packung lohnt sich!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-magenta text-white font-bold rounded-full flex items-center justify-center">A</div>
                         <div>
-                            <p class="font-bold text-brand-dark text-[14px]">Sabine W.</p>
-                            <p class="text-[12px] text-brand-body/70">Zürich, CH</p>
+                            <p class="font-bold text-brand-dark text-sm">Anja K.</p>
+                            <p class="text-xs text-brand-body">Verifizierte Käuferin</p>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Mini-stat block -->
-            <div
-                class="bg-brand-dark text-white rounded-3xl p-8 md:p-10 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 shadow-xl">
-                <div class="flex-1 space-y-4">
-                    <div class="flex items-center gap-4">
-                        <i class="fa-solid fa-chart-line text-brand-magenta text-2xl"></i>
-                        <p class="text-[15px]">Über <strong>8.000 Haushalte</strong> in DE, AT & CH verwenden FizzClean
-                            regelmäßig*</p>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <i class="fa-solid fa-star text-brand-magenta text-2xl"></i>
-                        <p class="text-[15px]"><strong>4,7/5 Sternen</strong> durchschnittliche Bewertung*</p>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <i class="fa-solid fa-clock-rotate-left text-brand-magenta text-2xl"></i>
-                        <p class="text-[15px]">Viele berichten von <strong>deutlich weniger Putzzeit</strong> im Bad und
-                            WC*</p>
-                    </div>
-                </div>
-            </div>
-            <p class="text-center text-[11px] mt-6 text-brand-body/60">*Selbstberichtete Erfahrungen; individuelle
-                Ergebnisse können variieren.</p>
         </div>
     </section>
 
     <!-- 6) FAQ SECTION -->
-    <section id="faq" class="py-24 bg-white">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-[40px] font-extrabold text-brand-dark text-center mb-16 tracking-tight">
-                Häufige Fragen, bevor Kunden ihr Land wählen
-            </h2>
-
+    <section id="faq" class="py-24 bg-white border-t border-brand-lavender/30">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-brand-dark text-center mb-12">Häufig gestellte Fragen</h2>
             <div class="space-y-4">
-
-                <div
-                    class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden cursor-pointer shadow-sm hover:border-brand-lavender-dark transition">
-                    <div class="faq-question flex justify-between items-center p-6" onclick="toggleFaq(this)">
-                        <h4 class="font-bold text-brand-dark text-[16px]">Muss ich wirklich nicht mehr schrubben?</h4>
-                        <i
-                            class="fa-solid fa-chevron-down faq-icon text-brand-magenta text-sm transition-transform duration-300"></i>
+                <div class="faq-item border border-gray-200 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center font-bold text-brand-dark">
+                        <span>Wie lange muss FizzClean einwirken?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon transition"></i>
                     </div>
-                    <div
-                        class="faq-answer px-6 bg-brand-light text-brand-body text-[15px] leading-relaxed border-t border-gray-100">
-                        <p>In den meisten Fällen reicht es, FizzClean einzufüllen und wirken zu lassen. Der aktive
-                            Schaum löst Ablagerungen, die dann einfach abgespült oder heruntergespült werden können. Nur
-                            bei extrem alten Schichten kann leichtes Nachwischen sinnvoll sein.</p>
+                    <div class="faq-answer px-6 text-brand-body">
+                        Für normale Verschmutzungen empfehlen wir 20-30 Minuten. Bei extrem hartnäckigem Urinstein kann die Formel auch über Nacht einwirken.
                     </div>
                 </div>
-
-                <div
-                    class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden cursor-pointer shadow-sm hover:border-brand-lavender-dark transition">
-                    <div class="faq-question flex justify-between items-center p-6" onclick="toggleFaq(this)">
-                        <h4 class="font-bold text-brand-dark text-[16px]">Wie schnell sehe ich Ergebnisse?</h4>
-                        <i
-                            class="fa-solid fa-chevron-down faq-icon text-brand-magenta text-sm transition-transform duration-300"></i>
+                <div class="faq-item border border-gray-200 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center font-bold text-brand-dark">
+                        <span>Ist es sicher für Kinder und Haustiere?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon transition"></i>
                     </div>
-                    <div
-                        class="faq-answer px-6 bg-brand-light text-brand-body text-[15px] leading-relaxed border-t border-gray-100">
-                        <p>Die meisten Kunden sehen sichtbare Sauberkeit und weniger Geruch bereits nach 20 Minuten. Bei
-                            sehr starken Ablagerungen kann eine zweite Anwendung sinnvoll sein.</p>
+                    <div class="faq-answer px-6 text-brand-body">
+                        FizzClean verzichtet auf aggressive Chlor-Dämpfe. Dennoch sollte das Produkt (wie jeder Reiniger) außerhalb der Reichweite von Kindern aufbewahrt werden.
                     </div>
                 </div>
-
-                <div
-                    class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden cursor-pointer shadow-sm hover:border-brand-lavender-dark transition">
-                    <div class="faq-question flex justify-between items-center p-6" onclick="toggleFaq(this)">
-                        <h4 class="font-bold text-brand-dark text-[16px] pr-8">Ist FizzClean sicher für Klärgruben und
-                            moderne Sanitäranlagen?</h4>
-                        <i
-                            class="fa-solid fa-chevron-down faq-icon text-brand-magenta text-sm transition-transform duration-300"></i>
+                <div class="faq-item border border-gray-200 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center font-bold text-brand-dark">
+                        <span>Gibt es eine Geld-zurück-Garantie?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon transition"></i>
                     </div>
-                    <div
-                        class="faq-answer px-6 bg-brand-light text-brand-body text-[15px] leading-relaxed border-t border-gray-100">
-                        <p>Ja. Die Formel ist so entwickelt, dass sie klärgruben- und leitungsfreundlich ist und mit den
-                            meisten gängigen Sanitärsystemen in DE, AT & CH kompatibel ist, wenn sie wie angegeben
-                            verwendet wird.</p>
+                    <div class="faq-answer px-6 text-brand-body">
+                        Ja! Wir sind so überzeugt von FizzClean, dass wir eine 30-tägige Zufriedenheitsgarantie anbieten. Wenn Sie nicht zufrieden sind, kontaktieren Sie uns für eine volle Rückerstattung.
                     </div>
                 </div>
-
-                <div
-                    class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden cursor-pointer shadow-sm hover:border-brand-lavender-dark transition">
-                    <div class="faq-question flex justify-between items-center p-6" onclick="toggleFaq(this)">
-                        <h4 class="font-bold text-brand-dark text-[16px] pr-8">Enthält FizzClean aggressive Chemikalien
-                            wie Chlor oder scharfe Lösungsmittel?</h4>
-                        <i
-                            class="fa-solid fa-chevron-down faq-icon text-brand-magenta text-sm transition-transform duration-300"></i>
-                    </div>
-                    <div
-                        class="faq-answer px-6 bg-brand-light text-brand-body text-[15px] leading-relaxed border-t border-gray-100">
-                        <p>FizzClean kommt ohne typische, stark reizende Haushaltschemikalien aus, die oft Atemwege und
-                            Haut belasten. Trotzdem ist es ein Reinigungsprodukt — Kinder und Haustiere sollten nicht
-                            direkt damit in Kontakt kommen.</p>
-                    </div>
-                </div>
-
-                <div
-                    class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden cursor-pointer shadow-sm hover:border-brand-lavender-dark transition">
-                    <div class="faq-question flex justify-between items-center p-6" onclick="toggleFaq(this)">
-                        <h4 class="font-bold text-brand-dark text-[16px]">Für welche Bereiche kann ich FizzClean
-                            verwenden?</h4>
-                        <i
-                            class="fa-solid fa-chevron-down faq-icon text-brand-magenta text-sm transition-transform duration-300"></i>
-                    </div>
-                    <div
-                        class="faq-answer px-6 bg-brand-light text-brand-body text-[15px] leading-relaxed border-t border-gray-100">
-                        <p>FizzClean eignet sich vor allem für Toiletten, Urinstein, Ablagerungen unter dem Rand,
-                            Abflüsse, Waschbecken, Duschwannen und Fliesenfugen. Immer zuerst an unauffälliger Stelle
-                            testen.</p>
-                    </div>
-                </div>
-
-                <div
-                    class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden cursor-pointer shadow-sm hover:border-brand-lavender-dark transition">
-                    <div class="faq-question flex justify-between items-center p-6" onclick="toggleFaq(this)">
-                        <h4 class="font-bold text-brand-dark text-[16px]">Hat FizzClean einen starken Geruch?</h4>
-                        <i
-                            class="fa-solid fa-chevron-down faq-icon text-brand-magenta text-sm transition-transform duration-300"></i>
-                    </div>
-                    <div
-                        class="faq-answer px-6 bg-brand-light text-brand-body text-[15px] leading-relaxed border-t border-gray-100">
-                        <p>FizzClean hinterlässt einen frischen, sauberen Duft, ohne den beißenden Chemiegeruch vieler
-                            klassischer Reiniger. Ideal für Haushalte mit empfindlichen Nasen.</p>
-                    </div>
-                </div>
-
-                <div
-                    class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden cursor-pointer shadow-sm hover:border-brand-lavender-dark transition">
-                    <div class="faq-question flex justify-between items-center p-6" onclick="toggleFaq(this)">
-                        <h4 class="font-bold text-brand-dark text-[16px]">Was passiert, wenn ich mit den Ergebnissen
-                            nicht zufrieden bin?</h4>
-                        <i
-                            class="fa-solid fa-chevron-down faq-icon text-brand-magenta text-sm transition-transform duration-300"></i>
-                    </div>
-                    <div
-                        class="faq-answer px-6 bg-brand-light text-brand-body text-[15px] leading-relaxed border-t border-gray-100">
-                        <p>Sie können FizzClean 30 Tage lang testen. Wenn Sie nicht überzeugt sind, können Sie im Rahmen
-                            unserer Geld-zurück-Garantie Ihr Geld zurückfordern — ohne lange Diskussionen.</p>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
-    <!-- 7) FOOTER & LEGAL -->
-    <footer class="bg-[#140628] text-brand-lavender/60 py-16 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-                <!-- Branding -->
-                <div class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-1">
-                    <i class="fa-solid fa-sparkles text-brand-magenta text-xl"></i>FizzClean<sup
-                        class="text-xs font-semibold">™</sup>
+    <!-- 7) FOOTER -->
+    <footer class="bg-brand-dark text-white/60 py-16 mt-auto border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="text-2xl font-black text-white mb-6">FizzClean™</div>
+                    <p class="text-sm max-w-md">Die Revolution in der Haushaltsreinigung. Kraftvoll gegen Schmutz, sanft zur Umwelt und mühelos in der Anwendung.</p>
                 </div>
-
-                <!-- Links -->
-                <div class="flex flex-wrap justify-center gap-6 text-[14px]">
-                    <a href="#" onclick="openModal('privacyModal'); return false;"
-                        class="hover:text-white transition">Datenschutz</a>
-                    <a href="#" onclick="openModal('termsModal'); return false;"
-                        class="hover:text-white transition">Nutzungsbedingungen</a>
-                    <a href="#" onclick="openModal('contactModal'); return false;"
-                        class="hover:text-white transition">Kontakt</a>
-                    <a href="#" onclick="openModal('shippingModal'); return false;"
-                        class="hover:text-white transition">Versand & Rückgabe</a>
+                <div>
+                    <h4 class="font-bold text-white mb-6 uppercase text-xs tracking-widest">Rechtliches</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" onclick="openModal('privacy')" class="hover:text-white transition">Datenschutz</a></li>
+                        <li><a href="#" onclick="openModal('terms')" class="hover:text-white transition">AGB</a></li>
+                        <li><a href="#" onclick="openModal('impressum')" class="hover:text-white transition">Impressum</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-6 uppercase text-xs tracking-widest">Support</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" onclick="openModal('contact')" class="hover:text-white transition">Kontakt</a></li>
+                        <li><a href="#" onclick="openModal('shipping')" class="hover:text-white transition">Versandinfos</a></li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="border-t border-white/10 pt-10">
-                <div class="max-w-4xl mx-auto text-center">
-
-                    <div class="mb-8 text-[11px] leading-relaxed opacity-40 hover:opacity-100 transition duration-500">
-                        <p>
-                            FizzClean ist ein Haushaltsreinigungsprodukt. Es ist nicht zum Verzehr geeignet und darf
-                            nicht in Kontakt mit Augen oder Schleimhäuten kommen. Ergebnisse können je nach
-                            Verschmutzungsgrad und Art der Oberfläche variieren. Darf nicht in die Hände von Kindern
-                            gelangen. Bitte verwenden Sie das Produkt nur wie auf der Verpackung angegeben und beachten
-                            Sie lokale Entsorgungsrichtlinien.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col items-center gap-4 border-t border-white/5 pt-8">
-                        <div class="flex gap-6 opacity-30 grayscale contrast-125 mb-4 text-2xl">
-                            <i class="fa-brands fa-cc-visa"></i>
-                            <i class="fa-brands fa-cc-mastercard"></i>
-                            <i class="fa-brands fa-cc-paypal"></i>
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <p class="text-[10px] tracking-widest uppercase opacity-30 font-medium mb-2">
-                            Offizieller FizzClean™ Distributor für DE, AT & CH
-                        </p>
-                        <p class="text-[10px] tracking-widest uppercase opacity-30 font-medium">
-                            &copy; 2026 FizzClean™. Alle Rechte vorbehalten.
-                        </p>
-                    </div>
-                </div>
+            <!-- Disclosure for Ads Compliance -->
+            <div class="border-t border-white/5 pt-12 text-[11px] leading-relaxed max-w-4xl mx-auto text-center opacity-40">
+                <p class="mb-4">Haftungsausschluss: Die Ergebnisse können von Person zu Person und je nach Verschmutzungsgrad variieren. Dieses Produkt ist ein Haushaltsreiniger und kein Biozid im Sinne scharfer Desinfektionsmittel. Bitte Gebrauchsanweisung auf der Verpackung beachten.</p>
+                <p>&copy; 2026 FizzClean™ Global. Alle Rechte vorbehalten. Offizieller Distributor für DACH.</p>
+            </div>
+            
+            <div class="flex justify-center gap-6 mt-8 opacity-30 text-2xl">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-brands fa-cc-paypal"></i>
+                <i class="fa-brands fa-apple-pay"></i>
             </div>
         </div>
     </footer>
 
-    <!-- MODALS (Stubbed for completeness per protocol) -->
-    <!-- Datenschutz -->
-    <div id="privacyModal"
-        class="modal fixed inset-0 z-50 bg-[#1D0B38]/80 backdrop-blur-sm justify-center items-center p-4">
-        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-brand-light">
-                <h3 class="font-bold text-brand-dark text-lg">Datenschutz</h3>
-                <button onclick="closeModals()" class="text-brand-body/50 hover:text-brand-dark transition"><i
-                        class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="p-6 overflow-y-auto text-brand-body text-[15px] leading-relaxed">
-                <p>Umfassende Datenschutzrichtlinie gemäß DSGVO für Nutzer aus DE, AT & CH. Wir schützen Ihre Daten bei
-                    jeder Transaktion.</p>
-            </div>
-        </div>
+    <!-- MOBILE STICKY CTA -->
+    <div id="stickyCta" class="mobile-cta-bar fixed bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-md border-t border-brand-lavender z-[100] md:hidden shadow-2xl">
+        <a href="#gateway" class="block w-full bg-brand-magenta text-white text-center font-bold py-4 rounded-xl shadow-lg shadow-brand-magenta/20">
+            Jetzt 75% Rabatt sichern
+        </a>
     </div>
-    <!-- Nutzungsbedingungen -->
-    <div id="termsModal"
-        class="modal fixed inset-0 z-50 bg-[#1D0B38]/80 backdrop-blur-sm justify-center items-center p-4">
-        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-brand-light">
-                <h3 class="font-bold text-brand-dark text-lg">Nutzungsbedingungen</h3>
-                <button onclick="closeModals()" class="text-brand-body/50 hover:text-brand-dark transition"><i
-                        class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="p-6 overflow-y-auto text-brand-body text-[15px] leading-relaxed">
-                <p>Allgemeine Geschäftsbedingungen für den Kauf und die Nutzung von FizzClean Produkten.</p>
-            </div>
-        </div>
-    </div>
-    <!-- Kontakt -->
-    <div id="contactModal"
-        class="modal fixed inset-0 z-50 bg-[#1D0B38]/80 backdrop-blur-sm justify-center items-center p-4">
-        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-brand-light">
-                <h3 class="font-bold text-brand-dark text-lg">Kontakt</h3>
-                <button onclick="closeModals()" class="text-brand-body/50 hover:text-brand-dark transition"><i
-                        class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="p-6 overflow-y-auto text-brand-body text-[15px] leading-relaxed">
-                <p>Kontaktieren Sie unseren Kundenservice per E-Mail für Unterstützung bei Ihrer Bestellung.</p>
-            </div>
-        </div>
-    </div>
-    <!-- Versand & Rückgabe -->
-    <div id="shippingModal"
-        class="modal fixed inset-0 z-50 bg-[#1D0B38]/80 backdrop-blur-sm justify-center items-center p-4">
-        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-brand-light">
-                <h3 class="font-bold text-brand-dark text-lg">Versand & Rückgabe</h3>
-                <button onclick="closeModals()" class="text-brand-body/50 hover:text-brand-dark transition"><i
-                        class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="p-6 overflow-y-auto text-brand-body text-[15px] leading-relaxed">
-                <p>Informationen zu unseren Lieferzeiten nach DE, AT & CH sowie zu unserer 30-Tage Geld-zurück-Garantie.
-                </p>
+
+    <!-- MODALS -->
+    <div id="modalContainer" class="modal fixed inset-0 z-[200] bg-brand-dark/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-[32px] w-full max-w-xl max-h-[80vh] overflow-y-auto p-8 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-brand-body hover:text-brand-dark transition"><i class="fa-solid fa-times text-xl"></i></button>
+            <div id="modalContent" class="text-brand-body text-sm leading-relaxed">
+                <!-- Content injected via JS -->
             </div>
         </div>
     </div>
 
-    <!-- Scripts -->
     <script>
-        // FAQ Toggle Logic
-        function toggleFaq(element) {
-            const item = element.parentElement;
-            const wasActive = item.classList.contains('active');
-
-            // Close all
-            document.querySelectorAll('.faq-item').forEach(faq => {
-                faq.classList.remove('active');
-            });
-
-            // Open clicked if it wasn't already active
-            if (!wasActive) {
-                item.classList.add('active');
-            }
+        // FAQ Toggle
+        function toggleFaq(el) {
+            const isActive = el.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+            if (!isActive) el.classList.add('active');
         }
 
         // Modal Logic
-        function openModal(id) {
-            closeModals();
-            document.getElementById(id).classList.add('active');
+        const modalContainer = document.getElementById('modalContainer');
+        const modalContent = document.getElementById('modalContent');
+        
+        const contentMap = {
+            privacy: '<h2 class="text-2xl font-black text-brand-dark mb-4">Datenschutzerklärung</h2><p>Wir nehmen den Schutz Ihrer Daten ernst. Gemäß DSGVO werden Ihre Daten nur zur Bestellabwicklung verwendet und niemals an Dritte verkauft. SSL-Verschlüsselung ist bei uns Standard.</p>',
+            terms: '<h2 class="text-2xl font-black text-brand-dark mb-4">AGB</h2><p>Mit der Bestellung akzeptieren Sie unsere allgemeinen Geschäftsbedingungen. Alle Preise inkl. MwSt. Die Lieferung erfolgt solange der Vorrat reicht.</p>',
+            impressum: '<h2 class="text-2xl font-black text-brand-dark mb-4">Impressum</h2><p>FizzClean™ Global Logistics<br>Hafenstraße 22<br>20457 Hamburg, Deutschland<br>Email: support@fizzclean-shop.com</p>',
+            contact: '<h2 class="text-2xl font-black text-brand-dark mb-4">Kontakt</h2><p>Haben Sie Fragen? Unser Kundenservice ist 24/7 für Sie da.<br><br><strong>E-Mail:</strong> support@fizzclean-shop.com<br><strong>Antwortzeit:</strong> Innerhalb von 24 Stunden.</p>',
+            shipping: '<h2 class="text-2xl font-black text-brand-dark mb-4">Versand & Rückgabe</h2><p>Wir versenden aus Lagern in Deutschland, Österreich und der Schweiz. Die Lieferzeit beträgt 1-3 Werktage. Sie haben ein 30-tägiges Rückgaberecht ohne Angabe von Gründen.</p>'
+        };
+
+        function openModal(type) {
+            modalContent.innerHTML = contentMap[type] || 'Inhalt folgt...';
+            modalContainer.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeModals() {
-            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        function closeModal() {
+            modalContainer.classList.remove('active');
             document.body.style.overflow = '';
         }
 
-        // Close modal on outside click
-        window.onclick = function (event) {
-            if (event.target.classList.contains('modal')) {
-                closeModals();
+        // Sticky CTA Logic
+        window.addEventListener('scroll', () => {
+            const stickyCta = document.getElementById('stickyCta');
+            if (window.scrollY > 400) {
+                stickyCta.classList.add('show');
+            } else {
+                stickyCta.classList.remove('show');
             }
-        }
+        });
+
+        // Close modal on background click
+        modalContainer.addEventListener('click', (e) => {
+            if (e.target === modalContainer) closeModal();
+        });
     </script>
 </body>
-
 </html>
